@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon! 💜</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8A2BE2 0%, #9370DB 50%, #DA70D6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            animation: containerAppear 1.5s ease-out;
+        }
+        
+        @keyframes containerAppear {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        h1 {
+            color: #8A2BE2;
+            margin-bottom: 25px;
+            font-size: 3.2rem;
+            animation: pulse 2s infinite, colorChange 8s infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes colorChange {
+            0% { color: #8A2BE2; }
+            25% { color: #9370DB; }
+            50% { color: #DA70D6; }
+            75% { color: #BA55D3; }
+            100% { color: #8A2BE2; }
+        }
+        
+        .message-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #333;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+            animation: messageSlide 1s ease-out;
+        }
+        
+        @keyframes messageSlide {
+            0% { transform: translateX(-50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        .message-container:before {
+            content: """;
+            font-size: 5rem;
+            color: #8A2BE2;
+            position: absolute;
+            top: -25px;
+            left: 15px;
+            opacity: 0.3;
+        }
+        
+        .hearts {
+            font-size: 2.5rem;
+            margin: 25px 0;
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .heart {
+            animation: heartBeat 1.2s infinite;
+        }
+        
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.3); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.4); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .interactive-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .get-well-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #8A2BE2, #9370DB);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .get-well-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.6);
+        }
+        
+        .gift-box {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(to bottom, #8A2BE2, #9370DB);
+            margin: 30px auto;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            perspective: 1000px;
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+            animation: boxBounce 4s infinite;
+        }
+        
+        @keyframes boxBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .gift-box:hover {
+            animation: none;
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .lid {
+            width: 130px;
+            height: 30px;
+            background: linear-gradient(to right, #9370DB, #8A2BE2);
+            position: absolute;
+            top: -25px;
+            left: -5px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ribbon {
+            width: 25px;
+            height: 100%;
+            background: #fff;
+            position: absolute;
+            left: 47px;
+            opacity: 0.8;
+        }
+        
+        .ribbon:before {
+            content: '';
+            width: 100%;
+            height: 25px;
+            background: #fff;
+            position: absolute;
+            top: 47px;
+            left: 0;
+        }
+        
+        .surprise {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(to right, #f1f8e9, #dcedc8);
+            border-radius: 15px;
+            animation: fadeIn 1s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .balloon {
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            animation: floatBalloon 6s ease-in-out infinite;
+            position: relative;
+            box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        
+        .balloon:after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: linear-gradient(to bottom, transparent, #aaa);
+        }
+        
+        .balloon:nth-child(1) {
+            background: #8A2BE2;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: #9370DB;
+            animation-delay: 0.7s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: #DA70D6;
+            animation-delay: 1.4s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: #BA55D3;
+            animation-delay: 2.1s;
+        }
+        
+        .balloon:nth-child(5) {
+            background: #D8BFD8;
+            animation-delay: 2.8s;
+        }
+        
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+        }
+        
+        .footer {
+            margin-top: 35px;
+            color: #777;
+            font-style: italic;
+            animation: fadeIn 2s;
+        }
+        
+        .healing-items {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .healing-item {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            animation: itemAppear 1s ease-out;
+            animation-fill-mode: backwards;
+            color: #8A2BE2;
+        }
+        
+        .healing-item:nth-child(1) { animation-delay: 0.2s; }
+        .healing-item:nth-child(2) { animation-delay: 0.4s; }
+        .healing-item:nth-child(3) { animation-delay: 0.6s; }
+        .healing-item:nth-child(4) { animation-delay: 0.8s; }
+        .healing-item:nth-child(5) { animation-delay: 1s; }
+        
+        .healing-item:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            color: #9370DB;
+        }
+        
+        @keyframes itemAppear {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #8A2BE2, #9370DB);
+            border-radius: 10px;
+            transition: width 2s ease-in-out;
+        }
+        
+        .progress-text {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            animation: confettiFall 10s infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(1000px) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Game Styles */
+        .game-container {
+            display: none;
+            margin: 30px 0;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: inset 0 0 15px rgba(138, 43, 226, 0.2);
+        }
+        
+        .game-title {
+            color: #8A2BE2;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .game-area {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 3px solid #8A2BE2;
+        }
+        
+        .basket {
+            position: absolute;
+            bottom: 10px;
+            width: 80px;
+            height: 40px;
+            background: linear-gradient(to right, #8A2BE2, #9370DB);
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+        }
+        
+        .falling-item {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear;
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(300px); }
+        }
+        
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            color: #555;
+        }
+        
+        .game-btn {
+            background: linear-gradient(to right, #8A2BE2, #9370DB);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+        }
+        
+        .play-game-btn {
+            margin: 20px 0;
+        }
+        
+        .surprise-label {
+            background: linear-gradient(to right, #8A2BE2, #9370DB);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 15px 0;
+            display: inline-block;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .message-container { font-size: 1rem; padding: 20px; }
+            .get-well-btn { padding: 15px 30px; font-size: 1.1rem; }
+            .interactive-area { flex-direction: column; align-items: center; }
+            .game-area { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="confetti-container" id="confetti-container"></div>
+    
+    <div class="container">
+        <h1>Get Well Soon! <i class="fas fa-heart"></i></h1>
+        
+        <div class="message-container">
+            <p>Hi, Lauren! I wanted to send you this little surprise to brighten your day. Just remember that this is temporary, and you'll be back to your amazing self in no time! Until then, rest up and take care of yourself.</p>
+            <p>You're stronger than you think, and I know you'll bounce back even better! 💪</p>
+        </div>
+        
+        <div class="hearts">
+            <div class="heart">❤️</div>
+            <div class="heart">💖</div>
+            <div class="heart">💕</div>
+            <div class="heart">💗</div>
+            <div class="heart">💓</div>
+        </div>
+        
+        <div class="progress-text">Recovery Progress:</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <button class="get-well-btn" onclick="playAudio()">
+            <i class="fas fa-magic"></i> &nbsp; Send Healing Vibes
+        </button>
+        
+        <div class="healing-items">
+            <div class="healing-item"><i class="fas fa-bed"></i></div>
+            <div class="healing-item"><i class="fas fa-pills"></i></div>
+            <div class="healing-item"><i class="fas fa-soup"></i></div>
+            <div class="healing-item"><i class="fas fa-tv"></i></div>
+            <div class="healing-item"><i class="fas fa-heart"></i></div>
+        </div>
+        
+        <div class="surprise-label">
+            <i class="fas fa-gift"></i> Finish the game for a special surprise!
+        </div>
+        
+        <button class="game-btn play-game-btn" onclick="showGame()">
+            <i class="fas fa-gamepad"></i> &nbsp; Play the Heart-Catching Game!
+        </button>
+        
+        <div class="game-container" id="game-container">
+            <h2 class="game-title">Catch the Falling Hearts!</h2>
+            <div class="score-container">
+                <div>Score: <span id="score">0</span></div>
+                <div>Time: <span id="time">30</span>s</div>
+            </div>
+            <div class="game-area" id="game-area">
+                <div class="basket" id="basket"></div>
+            </div>
+            <div style="margin-top: 20px;">
+                <button class="game-btn" onclick="startGame()">
+                    <i class="fas fa-play"></i> &nbsp; Start Game
+                </button>
+                <button class="game-btn" onclick="hideGame()" style="background: linear-gradient(to right, #ff6b6b, #ff5252);">
+                    <i class="fas fa-times"></i> &nbsp; Close Game
+                </button>
+            </div>
+        </div>
+        
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <div class="interactive-area">
+            <div class="gift-box" onclick="revealSurprise()">
+                <div class="lid"></div>
+                <div class="ribbon"></div>
+            </div>
+        </div>
+        
+        <div id="surprise" class="surprise">
+            <h2><i class="fas fa-gift"></i> Virtual Care Package!</h2>
+            <p>This box contains:</p>
+            <ul style="list-style: none; padding: 15px;">
+                <li>✨ Infinite hugs and comfort</li>
+                <li>✨ Endless support and encouragement</li>
+                <li>✨ Lots of good vibes and positive energy</li>
+                <li>✨ Get well soon wishes!</li>
+                <li>✨ Virtual chicken soup (it's magic!)</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            Made with ❤️ just for you - Hope you feel better soon! - Sean
+        </div>
+        
+        <audio id="healing-audio" src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkle-3021.mp3"></audio>
+        <audio id="catch-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3"></audio>
+        <audio id="game-music" src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" loop></audio>
+    </div>
+
+    <script>
+        // Create stars in the background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = Math.random() * 3 + 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            const colors = ['#8A2BE2', '#9370DB', '#DA70D6', '#BA55D3', '#D8BFD8'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 10 + 's';
+                confetti.style.animationDuration = Math.random() * 5 + 5 + 's';
+                confettiContainer.appendChild(confetti);
+            }
+        }
+        
+        // Animate progress bar
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createConfetti();
+            
+            const progressBar = document.getElementById('progress-bar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                }
+                progressBar.style.width = progress + '%';
+            }, 300);
+            
+            // Add some floating hearts on load
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createHeart, i * 300);
+            }
+        });
+        
+        function revealSurprise() {
+            const surprise = document.getElementById('surprise');
+            if (surprise.style.display === 'block') {
+                surprise.style.display = 'none';
+            } else {
+                surprise.style.display = 'block';
+                
+                // Create floating hearts animation
+                for (let i = 0; i < 25; i++) {
+                    createHeart();
+                }
+                
+                // Create additional confetti
+                createConfettiBurst();
+                
+                // Play a sound
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-game-ball-tap-2073.mp3');
+                audio.play();
+            }
+        }
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            heart.style.zIndex = 9999;
+            heart.style.pointerEvents = 'none';
+            document.body.appendChild(heart);
+            
+            // Animate the heart
+            const animation = heart.animate([
+                { transform: 'translateY(0)', opacity: 0.8 },
+                { transform: `translateY(-${window.innerHeight + 200}px)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 4000 + 2000,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            });
+            
+            // Remove heart after animation completes
+            animation.onfinish = () => heart.remove();
+        }
+        
+        function createConfettiBurst() {
+            const confettiContainer = document.getElementById('confetti-container');
+            const colors = ['#8A2BE2', '#9370DB', '#DA70D6', '#BA55D3', '#D8BFD8'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = 'confettiBurst 2s forwards';
+                confettiContainer.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 2000);
+            }
+        }
+        
+        function playAudio() {
+            const audio = document.getElementById('healing-audio');
+            audio.play();
+            
+            // Create a healing animation effect
+            const button = document.querySelector('.get-well-btn');
+            button.innerHTML = '<i class="fas fa-check"></i> &nbsp; Vibes Sent! 💫';
+            button.style.background = 'linear-gradient(to right, #6bff6b, #4caf50)';
+            
+            // Create magic particles
+            for (let i = 0; i < 20; i++) {
+                createMagicParticle();
+            }
+            
+            // Create a burst of purple magic
+            createPurpleMagic();
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-magic"></i> &nbsp; Send Healing Vibes';
+                button.style.background = 'linear-gradient(to right, #8A2BE2, #9370DB)';
+            }, 3000);
+        }
+        
+        function createMagicParticle() {
+            const particle = document.createElement('div');
+            particle.innerHTML = '✨';
+            particle.style.position = 'fixed';
+            particle.style.fontSize = Math.random() * 20 + 10 + 'px';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = Math.random() * window.innerHeight + 'px';
+            particle.style.opacity = 0;
+            particle.style.zIndex = 9999;
+            particle.style.pointerEvents = 'none';
+            document.body.appendChild(particle);
+            
+            // Animate the particle
+            const animation = particle.animate([
+                { transform: 'scale(0)', opacity: 0 },
+                { transform: 'scale(1.5)', opacity: 1 },
+                { transform: 'scale(1)', opacity: 0 }
+            ], {
+                duration: Math.random() * 1500 + 1000,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            });
+            
+            // Remove particle after animation completes
+            animation.onfinish = () => particle.remove();
+        }
+        
+        function createPurpleMagic() {
+            const magicContainer = document.createElement('div');
+            magicContainer.style.position = 'fixed';
+            magicContainer.style.top = '0';
+            magicContainer.style.left = '0';
+            magicContainer.style.width = '100%';
+            magicContainer.style.height = '100%';
+            magicContainer.style.pointerEvents = 'none';
+            magicContainer.style.zIndex = '9998';
+            document.body.appendChild(magicContainer);
+            
+            // Create purple glow effect
+            const glow = document.createElement('div');
+            glow.style.position = 'absolute';
+            glow.style.top = '0';
+            glow.style.left = '0';
+            glow.style.width = '100%';
+            glow.style.height = '100%';
+            glow.style.background = 'radial-gradient(circle, rgba(138,43,226,0.3) 0%, rgba(255,255,255,0) 70%)';
+            glow.style.opacity = '0';
+            magicContainer.appendChild(glow);
+            
+            // Animate the glow
+            const animation = glow.animate([
+                { opacity: 0 },
+                { opacity: 0.8 },
+                { opacity: 0 }
+            ], {
+                duration: 2000,
+                easing: 'ease-out'
+            });
+            
+            // Remove after animation
+            animation.onfinish = () => {
+                magicContainer.remove();
+            };
+        }
+        
+        // Make balloons interactive
+        document.querySelectorAll('.balloon').forEach(balloon => {
+            balloon.addEventListener('click', () => {
+                balloon.style.animation = 'none';
+                balloon.animate([
+                    { transform: 'translateY(0)', opacity: 1 },
+                    { transform: 'translateY(-100px) rotate(15deg)', opacity: 0 }
+                ], {
+                    duration: 1500,
+                    easing: 'ease-out'
+                });
+                
+                setTimeout(() => {
+                    balloon.style.visibility = 'hidden';
+                }, 1500);
+                
+                const popSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-balloon-pop-3080.mp3');
+                popSound.play();
+            });
+        });
+        
+        // Game functionality
+        function showGame() {
+            document.getElementById('game-container').style.display = 'block';
+        }
+        
+        function hideGame() {
+            document.getElementById('game-container').style.display = 'none';
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            const gameMusic = document.getElementById('game-music');
+            gameMusic.pause();
+            gameMusic.currentTime = 0;
+        }
+        
+        let gameInterval;
+        let timerInterval;
+        let score = 0;
+        let timeLeft = 30;
+        let isGameRunning = false;
+        
+        function startGame() {
+            if (isGameRunning) return;
+            
+            isGameRunning = true;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById('score').textContent = score;
+            document.getElementById('time').textContent = timeLeft;
+            
+            // Clear any existing falling items
+            const gameArea = document.getElementById('game-area');
+            const fallingItems = gameArea.querySelectorAll('.falling-item');
+            fallingItems.forEach(item => item.remove());
+            
+            // Play game music
+            const gameMusic = document.getElementById('game-music');
+            gameMusic.play();
+            
+            // Move basket with mouse
+            gameArea.addEventListener('mousemove', moveBasket);
+            
+            // Create falling items
+            gameInterval = setInterval(createFallingItem, 1000);
+            
+            // Timer
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+        
+        function moveBasket(e) {
+            const basket = document.getElementById('basket');
+            const gameArea = document.getElementById('game-area');
+            const gameRect = gameArea.getBoundingClientRect();
+            
+            let x = e.clientX - gameRect.left - (basket.offsetWidth / 2);
+            
+            // Keep within bounds
+            if (x < 0) x = 0;
+            if (x > gameArea.offsetWidth - basket.offsetWidth) {
+                x = gameArea.offsetWidth - basket.offsetWidth;
+            }
+            
+            basket.style.left = x + 'px';
+        }
+        
+        function createFallingItem() {
+            const gameArea = document.getElementById('game-area');
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            
+            // Random emoji (mostly hearts)
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝', '💞', '✨', '⭐'];
+            item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const left = Math.random() * (gameArea.offsetWidth - 30);
+            item.style.left = left + 'px';
+            item.style.top = '-30px';
+            
+            const duration = Math.random() * 3 + 2; // 2-5 seconds
+            item.style.animation = `fall ${duration}s linear`;
+            
+            gameArea.appendChild(item);
+            
+            // Check for catch
+            const checkInterval = setInterval(() => {
+                const basket = document.getElementById('basket');
+                const itemRect = item.getBoundingClientRect();
+                const basketRect = basket.getBoundingClientRect();
+                
+                if (itemRect.bottom >= basketRect.top && 
+                    itemRect.top <= basketRect.bottom &&
+                    itemRect.right >= basketRect.left &&
+                    itemRect.left <= basketRect.right) {
+                    
+                    // Caught!
+                    item.remove();
+                    clearInterval(checkInterval);
+                    score++;
+                    document.getElementById('score').textContent = score;
+                    
+                    // Play sound
+                    const catchSound = document.getElementById('catch-sound');
+                    catchSound.currentTime = 0;
+                    catchSound.play();
+                    
+                    // Create effect
+                    createCatchEffect(itemRect);
+                    
+                    // Special message when catching hearts
+                    if (item.innerHTML === '❤️') {
+                        showSpecialMessage("You caught my heart too! 💘");
+                    }
+                }
+                
+                if (!item.isConnected) {
+                    clearInterval(checkInterval);
+                }
+            }, 50);
+            
+            // Remove when animation completes
+            setTimeout(() => {
+                if (item.isConnected) {
+                    item.remove();
+                }
+            }, duration * 1000);
+        }
+        
+        function createCatchEffect(rect) {
+            const effect = document.createElement('div');
+            effect.innerHTML = '+1';
+            effect.style.position = 'fixed';
+            effect.style.left = rect.left + 'px';
+            effect.style.top = rect.top + 'px';
+            effect.style.color = '#8A2BE2';
+            effect.style.fontSize = '1.5rem';
+            effect.style.fontWeight = 'bold';
+            effect.style.pointerEvents = 'none';
+            effect.style.zIndex = '10000';
+            document.body.appendChild(effect);
+            
+            effect.animate([
+                { transform: 'translateY(0)', opacity: 1 },
+                { transform: 'translateY(-50px)', opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+            
+            setTimeout(() => {
+                effect.remove();
+            }, 1000);
+        }
+        
+        function showSpecialMessage(message) {
+            const msgElement = document.createElement('div');
+            msgElement.innerHTML = message;
+            msgElement.style.position = 'fixed';
+            msgElement.style.top = '50%';
+            msgElement.style.left = '50%';
+            msgElement.style.transform = 'translate(-50%, -50%)';
+            msgElement.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+            msgElement.style.padding = '20px';
+            msgElement.style.borderRadius = '15px';
+            msgElement.style.fontSize = '1.5rem';
+            msgElement.style.fontWeight = 'bold';
+            msgElement.style.color = '#8A2BE2';
+            msgElement.style.zIndex = '10000';
+            msgElement.style.boxShadow = '0 5px 25px rgba(0, 0, 0, 0.2)';
+            msgElement.style.textAlign = 'center';
+            document.body.appendChild(msgElement);
+            
+            setTimeout(() => {
+                msgElement.remove();
+            }, 2000);
+        }
+        
+        function endGame() {
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            isGameRunning = false;
+            
+            const gameMusic = document.getElementById('game-music');
+            gameMusic.pause();
+            gameMusic.currentTime = 0;
+            
+            // Show message based on score
+            let message;
+            if (score >= 20) {
+                message = "Amazing! You're a heart-catching champion! 🏆";
+            } else if (score >= 15) {
+                message = "Great job! You've got quick reflexes! ⚡";
+            } else if (score >= 10) {
+                message = "Good effort! You're getting better! 👍";
+            } else {
+                message = "Nice try! Practice makes perfect! 💪";
+            }
+            
+            // Special surprise for finishing the game
+            if (score > 0) {
+                message += "\n\nAs promised, here's your surprise:";
+                setTimeout(() => {
+                    showSpecialMessage("You've completely stolen my heart! 💖 Get well soon so we can make more memories together! 🥰");
+                    createConfettiBurst();
+                    playAudio();
+                }, 1500);
+            }
+            
+            alert(`Game Over!\nYour score: ${score}\n${message}`);
+        }
+        
+        // Add keyframes for confettiBurst
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes confettiBurst {
+                0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+                100% { transform: translate(${Math.random() * 500 - 250}px, ${Math.random() * 500 - 250}px) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
